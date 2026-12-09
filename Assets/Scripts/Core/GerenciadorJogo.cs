@@ -17,6 +17,9 @@ public class GerenciadorJogo : MonoBehaviour
 {
     public static GerenciadorJogo Instancia { get; private set; }
 
+    public GameObject painelEstrelas;
+    public GameObject[] estrelas;
+
     [Header("Configuração")]
     [SerializeField]
     [Tooltip("Se verdadeiro, mostra mensagens no Console para fins didáticos.")]
@@ -73,21 +76,54 @@ public class GerenciadorJogo : MonoBehaviour
             return;
         }
 
+        MostrarEstrelas();
+
         _jogoFinalizado = true;
 
         if (mostrarLogs)
         {
             Debug.Log("Vitória! O jogador concluiu a fase.");
-            CarregarCena(ProximaFase);
+            //CarregarCena(ProximaFase);
         }
          
         
     }
 
+    public void MostrarEstrelas(){
+        painelEstrelas.SetActive(true);
+
+        if (PontuacaoPlataforma.Instancia.PontuacaoAtual == PontuacaoPlataforma.Instancia.PontuacaoTotal)
+        {
+            foreach (GameObject estrela in estrelas) {
+                estrela.SetActive(true);
+            }
+        }
+        else if (PontuacaoPlataforma.Instancia.PontuacaoAtual*2 > PontuacaoPlataforma.Instancia.PontuacaoTotal)
+        {
+            estrelas[0].SetActive(true);
+            estrelas[1].SetActive(true);
+
+        }
+        else
+        {
+            estrelas[0].SetActive(true);
+        }
+
+        Time.timeScale = 0;
+    }
+
+    public void CarregarProximaFase()
+    {
+        CarregarCena(ProximaFase);
+
+        Time.timeScale = 1;
+
+    }
+
     /// <summary>
     /// Finaliza a fase com derrota e reinicia.
     /// </summary>
-    private bool CarregarCena(string nomeCena)
+    public bool CarregarCena(string nomeCena)
     {
         if (_carregandoCena)
         {

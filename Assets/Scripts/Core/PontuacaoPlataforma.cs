@@ -17,9 +17,14 @@ public class PontuacaoPlataforma : MonoBehaviour
     private int pontuacaoAtual = 0;
 
     [SerializeField]
+    private int pontuacaoTotal = 0;
+
+    [SerializeField]
     private bool mostrarLogs = true;
 
     public int PontuacaoAtual => pontuacaoAtual;
+
+    public int PontuacaoTotal => pontuacaoTotal;
 
     private void Awake()
     {

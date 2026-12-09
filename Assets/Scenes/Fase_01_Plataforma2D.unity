@@ -433,6 +433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PontuacaoPlataforma
   pontuacaoAtual: 0
+  pontuacaoTotal: 5
   mostrarLogs: 1
 --- !u!1 &461826423
 GameObject:
