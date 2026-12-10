@@ -1,3 +1,6 @@
+using System;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -90,12 +93,13 @@ public class GerenciadorJogo : MonoBehaviour
     }
 
     public void MostrarEstrelas(){
+        GameObject _localPainel = Instantiate(painelEstrelas);
         painelEstrelas.SetActive(true);
 
         if (PontuacaoPlataforma.Instancia.PontuacaoAtual == PontuacaoPlataforma.Instancia.PontuacaoTotal)
         {
             foreach (GameObject estrela in estrelas) {
-                estrela.SetActive(true);
+               estrela.SetActive(true);
             }
         }
         else if (PontuacaoPlataforma.Instancia.PontuacaoAtual*2 > PontuacaoPlataforma.Instancia.PontuacaoTotal)
