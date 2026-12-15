@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Unity.VisualScripting;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -96,21 +97,26 @@ public class GerenciadorJogo : MonoBehaviour
         GameObject _localPainel = Instantiate(painelEstrelas);
         painelEstrelas.SetActive(true);
 
+        var fundoEstrelasScript = _localPainel.gameObject.GetComponent<FundoEstrelasScript>();
+        
+
         if (PontuacaoPlataforma.Instancia.PontuacaoAtual == PontuacaoPlataforma.Instancia.PontuacaoTotal)
         {
-            foreach (GameObject estrela in estrelas) {
+            foreach (GameObject estrela in fundoEstrelasScript.estrelas_acesas) {
                estrela.SetActive(true);
             }
         }
         else if (PontuacaoPlataforma.Instancia.PontuacaoAtual*2 > PontuacaoPlataforma.Instancia.PontuacaoTotal)
         {
-            estrelas[0].SetActive(true);
-            estrelas[1].SetActive(true);
-
+            fundoEstrelasScript.estrelas_acesas[0].SetActive(true);
+            fundoEstrelasScript.estrelas_acesas[1].SetActive(true);
+            fundoEstrelasScript.estrelas_apagadas[2].SetActive(true);
         }
         else
         {
-            estrelas[0].SetActive(true);
+            fundoEstrelasScript.estrelas_acesas[0].SetActive(true);
+            fundoEstrelasScript.estrelas_apagadas[1].SetActive(true);
+            fundoEstrelasScript.estrelas_apagadas[2].SetActive(true);
         }
 
         Time.timeScale = 0;
