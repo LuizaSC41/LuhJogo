@@ -78,7 +78,7 @@ public class ControladorPlataforma2D : MonoBehaviour
     private bool _estaNoChao;
     public bool EstaNoChao => _estaNoChao;
     private float _tempoDesdeUltimoChao;
-    private float _tempoDesdeUltimoPuloApertado;
+    private float _tempoDesdeUltimoPuloApertado = 1f;
     private float _velocidadeSuavizacao;
 
     private void Awake()

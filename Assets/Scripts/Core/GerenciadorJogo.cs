@@ -21,7 +21,6 @@ public class GerenciadorJogo : MonoBehaviour
     public static GerenciadorJogo Instancia { get; private set; }
 
     public GameObject painelEstrelas;
-    public GameObject[] estrelas;
 
     [Header("Configuração")]
     [SerializeField]
@@ -97,7 +96,7 @@ public class GerenciadorJogo : MonoBehaviour
         painelEstrelas.SetActive(true);
 
         var fundoEstrelasScript = _localPainel.gameObject.GetComponent<FundoEstrelasScript>();
-        
+        fundoEstrelasScript.botaoProximaFase.onClick.AddListener(CarregarProximaFase);
 
         if (PontuacaoPlataforma.Instancia.PontuacaoAtual == PontuacaoPlataforma.Instancia.PontuacaoTotal)
         {
@@ -159,7 +158,6 @@ public class GerenciadorJogo : MonoBehaviour
 
         // Single substitui a cena atual pela nova cena.
         SceneManager.LoadScene(nomeCena, LoadSceneMode.Single);
-        Debug.Log("Vitória! Mas não existe GerenciadorJogo na cena.");
 
         return true;
     }

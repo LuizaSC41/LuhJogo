@@ -243,7 +243,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GerenciadorJogo
   painelEstrelas: {fileID: 1312212589695362039, guid: d26e1bd16c44d544fa6001af96d2b6c1, type: 3}
-  estrelas: []
   mostrarLogs: 1
   ProximaFase: Fase_02_Plataforma2D
 --- !u!1 &275025462
@@ -722,7 +721,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 3
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: ed1442ad081b4a4409b3e7b5200a62ff, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -742,7 +741,7 @@ Transform:
   m_GameObject: {fileID: 704391143}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.94, y: -1.86, z: 0}
+  m_LocalPosition: {x: -3.15, y: -1.64, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -774,8 +773,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   inverterVisualAoMover: 0
---- !u!70 &704391149
-CapsuleCollider2D:
+--- !u!61 &704391149
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -784,7 +783,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: ed1442ad081b4a4409b3e7b5200a62ff, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -808,9 +807,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.008821964, y: -0.12791893}
-  m_Size: {x: 0.7117281, y: 0.81473833}
-  m_Direction: 0
+  m_Offset: {x: 0.0020730495, y: -0.122612715}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.7137923, y: 0.7993772}
+  m_EdgeRadius: 0
 --- !u!1 &727281337
 GameObject:
   m_ObjectHideFlags: 0
@@ -2359,7 +2367,7 @@ Transform:
   m_GameObject: {fileID: 1437273903}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: -0.62, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
